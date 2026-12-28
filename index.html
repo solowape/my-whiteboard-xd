@@ -256,7 +256,7 @@ aside{background:color-mix(in srgb,var(--hud2) 78%,transparent)}
       <div id="addpop">
        <h4>Add</h4>
        <button data-add="counter"><b style="font-size:18px;width:22px;text-align:center">±</b><span>Counter<small>with + and − on the sides</small></span></button> <button data-add="box"><b style="font-size:16px;width:22px;text-align:center">✎</b><span>Writing box<small>draw the value by hand</small></span></button> <button data-add="imgbox"><b style="font-size:16px;width:22px;text-align:center">▨</b><span>Image box<small>drop a file inside</small></span></button>
-      </div></span> <span id="sws"></span> <span class="sep"></span> <button class="t wbonly" id="undo">Undo</button> <button class="t" id="clear">Clear all</button>
+      </div></span> <span id="sws"></span> <span class="sep"></span> <button class="t wbonly" id="undo">Undo</button>
     </div>
     <div id="scroller">
      <div id="stage">
@@ -461,10 +461,6 @@ cv.addEventListener("pointermove",e=>{
 const end=()=>{if(cur&&cur!=="e"){draw();save("pub")}cur=null};
 cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
 $("#undo").onclick=()=>{state.strokes.pop();draw();save("pub")};
-$("#clear").onclick=()=>{
-  if(isPin()){if(confirm("Remove all cards from this tab?")){tabObj().cards=[];pin.querySelectorAll(".note").forEach(n=>n.remove());save("priv")}}
-  else if(confirm("Clear everything (drawings and sticky notes)?")){state.strokes=[];state.notes=[];board.querySelectorAll(".note").forEach(n=>n.remove());draw();save("pub")}
-};
 
 /* ---------- notes & cards ---------- */
 function drag(d,handle,n,maxX,maxY,part){
